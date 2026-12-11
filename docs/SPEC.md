@@ -54,8 +54,8 @@
 | --- | --- | --- |
 | `/healthz` | `GET` | 返回 `{"status": "ok", "db_path": ..., "active_revision": ...}` |
 | `/routes` | `GET` | 返回全部已注册路由及方法清单 |
-| `/kaolin/pulp/align` | `POST` | 接收 `batch_key`、`process_gen`、`expected_revision`、`records` 与可选 `window`，执行对齐并提交检查点；冲突返回 `409`，参数错误返回 `400` |
-| `/kaolin/ledger` | `GET` | 返回当前检查点版本、工艺代次、岭回归权重、活跃批次数及最近回执 |
+| `/kaolin/pulp/align` | `POST` | 接收 `batch_key`、`process_gen`、`expected_revision`、`expected_active_gen`、`records` 与可选 `window`，执行对齐并提交检查点；`process_gen` 为首次出现的代次时即时提升为现行工艺，已知旧代仅记账。`expected_revision` 或 `expected_active_gen` 冲突返回 `409`，参数错误返回 `400` |
+| `/kaolin/ledger` | `GET` | 返回当前检查点版本、工艺代次、岭回归权重、活跃批次数、工艺版本状态清单及最近回执 |
 | `/kaolin/shards/retract` | `POST` | 接收 `batch_key` 与 `reason`，事务撤回指定罐次并重算检查点 |
 | `/kaolin/rules` | `POST` | 接收并持久化更新物理限值或长尾保留阈值，后续对齐即时生效 |
 

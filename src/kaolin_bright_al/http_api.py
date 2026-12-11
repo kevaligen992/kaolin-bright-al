@@ -127,6 +127,9 @@ class KaolinRequestHandler(BaseHTTPRequestHandler):
         batch_size = int(body["batch_size"]) if body.get("batch_size") is not None else None
         process_gen = str(body["process_gen"]) if body.get("process_gen") is not None else None
         shard_id = str(body.get("shard_id", "api-shard"))
+        expected_active_gen = (
+            str(body["expected_active_gen"]) if body.get("expected_active_gen") is not None else None
+        )
 
         with self.server.write_lock:
             result = self.server.pipeline.align_pulp_batch(
@@ -137,6 +140,7 @@ class KaolinRequestHandler(BaseHTTPRequestHandler):
                 window=window_spec,
                 batch_size=batch_size,
                 expected_revision=expected_rev,
+                expected_active_gen=expected_active_gen,
             )
         self._send_json(HTTPStatus.OK, result)
 

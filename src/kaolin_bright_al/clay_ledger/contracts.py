@@ -70,6 +70,7 @@ class RetractResult:
     new_revision: int
     remaining_active_batches: int
     checkpoint: CheckpointSnapshot
+    active_process_gen: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -78,5 +79,6 @@ class RetractResult:
             "reason": self.reason,
             "new_revision": self.new_revision,
             "remaining_active_batches": self.remaining_active_batches,
+            "active_process_gen": self.active_process_gen,
             "checkpoint": self.checkpoint.to_dict(),
         }

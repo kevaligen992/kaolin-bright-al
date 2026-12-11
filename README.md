@@ -33,7 +33,7 @@ PYTHONPATH=src python3 -m kaolin_bright_al serve --host 127.0.0.1 --port 8080 --
 3. `canister_fold`：基于规范排序与有理数精确累加 / 锚点平移二阶矩的多选矿罐分片确定性归约，确保单条、微批、合批、乱序与分片切分五种执行形态结果一致。
 4. `coil_arbiter`：超导失超与白度仪飞点分片识别降权、物理上下界裁决，同时保留高含铁难选原矿长尾工况样本权重。
 5. `whiteness_acc`：工艺代次锁定的加权岭回归微批梯度累积器，换版强制清零隔离历史梯度，支持溢出安全范数裁剪步进。
-6. `clay_ledger`：基于 SQLite WAL 的磁选工艺版本表、批次幂等去重回执、乐观锁检查点快照及迟到罐次撤回回滚。
+6. `clay_ledger`：基于 SQLite WAL 的磁选工艺版本表、按代次分链检查点、批次幂等去重回执、乐观锁快照、现行代次指针（新代即时上线、旧代迟到/撤回仅回算自身）及迟到罐次撤回回滚。
 7. `iron_verify`：批前/批后白度残差对账、五态等价对拍验证器以及吞吐量、P95 延迟与 `tracemalloc` 峰值内存基准。
 
 详细架构与数据契约参见 [docs/DESIGN.md](docs/DESIGN.md) 与 [docs/SPEC.md](docs/SPEC.md)。
